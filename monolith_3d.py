@@ -22,8 +22,9 @@ from dolfinx.fem import (Constant, Function, dirichletbc, functionspace,
                          assemble_scalar, form)
 from ufl import Measure, TestFunction, derivative
 
-from methods import make_material, huhu_lulu_regularization, huhu_regularization
+from methods import scaled_material, huhu_lulu_regularization, huhu_regularization
 from functional_3d import kinematics_3d, psi_3d, psi_2_3d
+from functional import EdgeTracker, write_run_summary
 from driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
                       solve_with_load_stepping, sweep_main)
 
@@ -34,6 +35,9 @@ NZ = int(os.environ.get("NZ", "8"))
 WRITE_EVERY = int(os.environ.get("WRITE_EVERY", "10"))
 LX, LY = 2.0, 0.5
 DEPTH = float(os.environ["DEPTH"]) if "DEPTH" in os.environ else LX
+
+PROBES_XY = {"center": 0.5 * LX, "right": 1.5}      # x of the probe columns
+WALL_BOT, WALL_TOP = 0.1, 0.4                       # inner wall surfaces (y)
 
 # model parameters of the 2D script
 MU, K, GAMMA = 10.0, 20.0, 1.0e-7
@@ -47,7 +51,10 @@ PRM = dict(Nsteps=100, Nsteps_min=10, Nsteps_max=800, crit=-0.8, inc=1.5, inc_la
            linesearch="bt")
 
 
-def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False):
+def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False,
+             mod_scale=1.0):
+    """mod_scale multiplies the shear and bulk modulus (MU, K) of the body AND, through
+    gamma*psi_2, the third medium; k_reg is used as given (the driver decides whether it follows)."""
     comm = MPI.COMM_WORLD
     t_start = MPI.Wtime()
     if fe_degree < 2:
@@ -98,7 +105,8 @@ def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False)
     bcs = [bcl, bcr, bct] + z_support_bcs(mesh0, Vu, DEPTH, ZBC)
 
     # ---- energy ----
-    mat = make_material(MU, K, MATERIAL_MODEL)
+    mat, E_mod = scaled_material(MU, K, mod_scale, MATERIAL_MODEL)
+    mu_s, K_s = mat["mu"], mat["K"]
     kin = kinematics_3d(u)
     Pi_body = psi_3d(mat, kin) * dx(1)
     Pi_m = GAMMA * psi_2_3d(mat, kin) * dx(3)
@@ -110,22 +118,37 @@ def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False)
     dof_count = Vu.dofmap.index_map.size_global * Vu.dofmap.index_map_bs
     num_cells = mesh0.topology.index_map(tdim).size_global
     emit(f"--- monolith p={fe_degree}, {Nx}x{Ny}x{NZ} {CELL_TYPE}, {num_cells} cells, {dof_count} dofs, "
-         f"{reg_method} k={k_reg:.1e}, {MATERIAL_MODEL}, ZBC={ZBC}, depth={DEPTH:g} ---")
+         f"{reg_method} k={k_reg:.1e}, {MATERIAL_MODEL}, ZBC={ZBC}, depth={DEPTH:g}, "
+         f"modulus x{mod_scale:g} (mu={mu_s:.4g}, K={K_s:.4g}, E={E_mod:.4g}) ---")
     time_setup = MPI.Wtime() - t_start
+
+    # ---- edge tracking: inner surface of bottom wall / top wall, at mid-depth ----
+    zm = 0.5 * DEPTH
+    probes, pairs = {}, {}
+    for tag, xp in PROBES_XY.items():
+        probes[f"bot_{tag}"] = (xp, WALL_BOT, zm)
+        probes[f"top_{tag}"] = (xp, WALL_TOP, zm)
+        pairs[tag] = (f"bot_{tag}", f"top_{tag}")
+    tracker = EdgeTracker(mesh0, u, probes, pairs, comm)
+
+    def on_step(n, d):
+        tracker.record(n, d)
+        if n % WRITE_EVERY == 0:
+            writer.write(float(n))
 
     writer = VTXWriter(comm, os.path.join(out_dir, "results_u.bp"), [u], engine="BP4")
     try:
         writer.write(0.0)
+        tracker.record(0, 0.0)
         stats = solve_with_load_stepping(
-            L, u, bcs, disp, TARGET, PRM, emit=emit, verbose=verbose,
-            on_step=lambda n, d: writer.write(float(n)) if n % WRITE_EVERY == 0 else None)
+            L, u, bcs, disp, TARGET, PRM, emit=emit, verbose=verbose, on_step=on_step)
         writer.write(float(stats["load_steps"]) + 0.5)       # final state
     finally:
         writer.close()
 
     potential = comm.allreduce(assemble_scalar(form(Pi_body + Pi_m)), op=MPI.SUM)
     steps = stats["load_steps"]
-    return {
+    res = {
         "fe_degree": fe_degree, "Nx": Nx, "Ny": Ny, "Nz": NZ, "mesh_h": h,
         "dof": int(dof_count), "num_cells": int(num_cells),
         "final_displacement": stats["current"], "n_steps": steps, "potential": potential,
@@ -138,7 +161,12 @@ def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False)
         "successful_attempts": stats["successful_attempts"],
         "disp_pct": stats["current"] / TARGET * 100.0,
         "u": u, "Vu": Vu, "mesh": mesh0, "material_tags": material_tags,
+        "history": tracker.history(),
+        "mod_scale": float(mod_scale), "mu": float(mu_s), "K": float(K_s), "E": float(E_mod),
     }
+    write_run_summary(out_dir, "monolith", res, reg_method=reg_method, k_reg=float(k_reg),
+                      material=MATERIAL_MODEL, zbc=ZBC, depth=DEPTH, nz=NZ, cell_type=CELL_TYPE)
+    return res
 
 
 if __name__ == "__main__":

@@ -1,4 +1,7 @@
 """Plots for the Hertz sweeps (h-, p- and hp-experiments). Quadrilateral meshes only."""
+import argparse
+import glob
+import json
 import os
 import re
 from collections import defaultdict
@@ -314,3 +317,412 @@ def create_plots(file_name, dir_name, sweep_results, results=None):
         fig.savefig(out, dpi=300, bbox_inches="tight")
         plt.close(fig)
         print(f"Saved material-domain plot for p={deg}, h={h_val:.2e} to: {out}")
+
+
+# ============================================================================
+# Edge tracking over the load steps (cbox / monolith): see functional.EdgeTracker
+# (records the history, this file only plots it)
+# ============================================================================
+def gap_of(hist, pair):
+    """Deformed gap (top y - bottom y) of a (bottom, top) pair, per recorded step."""
+    b, t = hist["pairs"][pair]
+    return hist["pos"][t][:, 1] - hist["pos"][b][:, 1]
+
+
+def plot_gap_history(hist, path, title="", xaxis="step"):
+    """Three panels over the solution process of one model:
+    gap(s), y-position of the bottom/top edge nodes, x-position of the same nodes.
+    xaxis: "step" (accepted load step) or "load" (prescribed displacement / load)."""
+    _apply_style()
+    x = hist["steps"] if xaxis == "step" else np.abs(hist["load"])
+    xl = "Load step" if xaxis == "step" else "|prescribed displacement|"
+    pairs = list(hist["pairs"])
+    fig, ax = plt.subplots(1, 3, figsize=(3 * fig_w_in * 1.3, fig_h_in * 0.75))
+
+    for i, pr in enumerate(pairs):
+        g = gap_of(hist, pr)
+        ax[0].plot(x, g, color=plot_colors[i % 4], marker=markers[i % 6],
+                   markevery=max(1, len(x) // 15), label=f"{pr}")
+    ax[0].set(xlabel=xl, ylabel="Gap $g$ (top - bottom edge)", title="Gap closure")
+
+    for i, pr in enumerate(pairs):
+        b, t = hist["pairs"][pr]
+        c = plot_colors[i % 4]
+        ax[1].plot(x, hist["pos"][t][:, 1], color=c, ls="-", label=f"{pr}: top")
+        ax[1].plot(x, hist["pos"][b][:, 1], color=c, ls="--", label=f"{pr}: bottom")
+        ax[2].plot(x, hist["pos"][t][:, 0], color=c, ls="-", label=f"{pr}: top")
+        ax[2].plot(x, hist["pos"][b][:, 0], color=c, ls="--", label=f"{pr}: bottom")
+    ax[1].set(xlabel=xl, ylabel="$y$ position", title="Edge position $y$")
+    ax[2].set(xlabel=xl, ylabel="$x$ position", title="Edge position $x$")
+    for a in ax:
+        a.grid(True, linestyle="--", linewidth=0.6, alpha=0.6)
+        a.legend(fontsize=8)
+    if title:
+        fig.suptitle(title, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_gap_comparison(histories, path, pair="center", normalise=True):
+    """Overlay of several models (e.g. {"cbox": h1, "monolith": h2}): gap closure vs
+    fraction of the final load.  normalise=True plots g/g0, else the absolute gap."""
+    _apply_style()
+    fig, ax = plt.subplots(figsize=(fig_w_in * 1.2, fig_h_in))
+    for i, (name, h) in enumerate(histories.items()):
+        g = gap_of(h, pair)
+        frac = np.abs(h["load"]) / max(np.abs(h["load"]).max(), 1e-30)
+        ax.plot(frac * 100, g / g[0] if normalise else g, color=plot_colors[i % 4],
+                marker=markers[i % 6], markevery=max(1, len(g) // 15), label=name)
+    ax.set(xlabel="Applied load [% of final]", ylabel="$g/g_0$" if normalise else "Gap $g$",
+           title=f"Gap closure ({pair})")
+    ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.6)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+# ============================================================================
+# Hertz error over the material modulus
+# ============================================================================
+def hertz_modulus_plot(sweep_results, case_dir, name="hertz"):
+    """Relative error of sigma_zz at the contact node vs the Hertz line-contact pressure p0,
+    plotted over the substrate modulus E (and over E_substrate/E_cylinder), one line per p.
+    Needs the keys written by hertz_extrusion.run_case: E_sub, E_cyl, hertz_p0,
+    sigma_zz_at_target_node, fe_degree."""
+    _apply_style()
+    os.makedirs(case_dir, exist_ok=True)
+    rows = []
+    for r in sweep_results:
+        s, p0 = r.get("sigma_zz_at_target_node"), r.get("hertz_p0")
+        if s is None or not p0 or "E_sub" not in r:
+            continue
+        rows.append(dict(p=r["fe_degree"], h=r["mesh_h"], E=r["E_sub"],
+                         ratio=r["E_sub"] / r["E_cyl"],
+                         err=abs(s - (-p0)) / p0 * 100.0))
+    if len({r["E"] for r in rows}) < 2:
+        print("hertz_modulus_plot: need at least two different moduli")
+        return
+    _grouped_plot(rows, "E", "p", "err", "Substrate Young's modulus $E_{sub}$",
+                  r"Relative error $e_\sigma$ (%)", r"Error in $\sigma_{zz}$ vs. Hertz over $E_{sub}$",
+                  os.path.join(case_dir, f"{name}_error_vs_modulus.png"), logx=True, logy=True)
+    _grouped_plot(rows, "ratio", "p", "err", "Modulus ratio $E_{sub}/E_{cyl}$",
+                  r"Relative error $e_\sigma$ (%)", r"Error in $\sigma_{zz}$ vs. Hertz over $E_{sub}/E_{cyl}$",
+                  os.path.join(case_dir, f"{name}_error_vs_modulus_ratio.png"), logx=True, logy=True)
+    print(f"Saved modulus-error plots in: '{case_dir}'")
+
+
+# ============================================================================
+# Sweep plots from run_summary.json files (written by functional.write_run_summary)
+#   python plotting.py results3d_cbox_h_123456            # whole job folder
+#   python plotting.py cbox3d_*  --out my_plots           # several folders
+# ============================================================================
+SWEEP_DOC = """Plots for ONE sweep (cbox, monolith or hertz) from the run_summary.json of every run.
+Sweep type is detected from what varies: 1 run -> check (gap/edge history); several h -> h;
+several p -> p; both -> hp.  Made once per regularisation method.  If the material modulus differs
+between runs (MOD_SCALES) the h/p plots are made per modulus and additionally quantity-vs-modulus
+plots, a gap-closure overlay of all moduli and (hertz) the error over E and E_sub/E_cyl.
+cbox + monolith in the same folders additionally give a gap-closure overlay of both."""
+
+# ----------------------------------------------------------------------------
+# Loading
+# ----------------------------------------------------------------------------
+def _np_hist(h):
+    return dict(steps=np.array(h["steps"]), load=np.array(h["load"]),
+                pos={k: np.array(v) for k, v in h["pos"].items()},
+                ref={k: np.array(v) for k, v in h.get("ref", {}).items()},
+                pairs={k: tuple(v) for k, v in h["pairs"].items()})
+
+
+def load_runs(roots):
+    runs = []
+    for root in roots:
+        for d, _, files in os.walk(root):
+            if "run_summary.json" in files:
+                with open(os.path.join(d, "run_summary.json")) as f:
+                    r = json.load(f)
+                r["_dir"] = d
+                if r.get("history"):
+                    r["history"] = _np_hist(r["history"])
+                runs.append(r)
+    return runs
+
+
+def make_row(r):
+    """Flat dict of the quantities that are plotted for one run."""
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+               dofs=r.get("dof", r.get("num_dofs")), potential=r.get("potential"),
+               time=r.get("time_total"), newton=r.get("newton_iterations"),
+               avg_newton=r.get("avg_newton_per_step"), steps=r.get("n_steps"),
+               disp_pct=r.get("disp_pct", r.get("targ_pct")), run=r,
+               mod=float(r.get("mod_scale", 1.0)),
+               E=r.get("E", r.get("E_sub", r.get("mod_scale", 1.0))))
+    if row["potential"] is not None:
+        row["potential_norm"] = row["potential"] / row["mod"]   # = const if everything scales with E
+    hist = r.get("history")
+    if hist:
+        for pair in hist["pairs"]:
+            g = gap_of(hist, pair)
+            row[f"gap_{pair}"] = float(g[-1])
+            row[f"closure_{pair}"] = float((1 - g[-1] / g[0]) * 100)
+    if r.get("case") == "hertz" and r.get("hertz_p0") and r.get("sigma_zz_at_target_node") is not None:
+        row["err"] = abs(r["sigma_zz_at_target_node"] + r["hertz_p0"]) / r["hertz_p0"] * 100.0
+    return row
+
+
+def sweep_kind(rows):
+    nh, np_ = len({r["h"] for r in rows}), len({r["p"] for r in rows})
+    if len(rows) == 1:
+        return "check"
+    return "hp" if nh > 1 and np_ > 1 else "h" if nh > 1 else "p" if np_ > 1 else "repeat"
+
+
+# ----------------------------------------------------------------------------
+# Generic quantity-vs-h/p/dofs plots
+# ----------------------------------------------------------------------------
+def quantity_plots(rows, kind, quantities, out, sfx):
+    """quantities: key -> (ylabel, title, logy)."""
+    for key, (yl, title, logy) in quantities.items():
+        if sum(r.get(key) is not None for r in rows) < 2:
+            continue
+        if kind in ("h", "hp"):
+            _grouped_plot(rows, "h", "p", key, "Mesh size $h$", yl, f"{title} vs. $h$",
+                          os.path.join(out, f"{key}_vs_h{sfx}.png"), logy=logy)
+        if kind in ("p", "hp"):
+            _grouped_plot(rows, "p", "h", key, "Polynomial degree $p$", yl, f"{title} vs. $p$",
+                          os.path.join(out, f"{key}_vs_p{sfx}.png"), logx=False, logy=logy, glabel="h")
+        if kind == "hp":
+            _grouped_plot(rows, "dofs", "p", key, "Degrees of freedom", yl, f"{title} vs. DOFs",
+                          os.path.join(out, f"{key}_vs_dofs{sfx}.png"), logy=logy)
+
+
+def reference_errors(rows, keys):
+    """Adds err_<key> = |q - q_ref| / |q_ref| * 100 with q_ref from the run with the highest p
+    and finest h (that run itself gets None, so it is not drawn)."""
+    ref = max(rows, key=lambda r: (r["p"], -r["h"]))
+    for k in keys:
+        for r in rows:
+            v, v0 = r.get(k), ref.get(k)
+            r[f"err_{k}"] = (abs(v - v0) / abs(v0) * 100 if (v is not None and v0 and r is not ref)
+                             else None)
+
+
+# ----------------------------------------------------------------------------
+# Gap history over the whole sweep
+# ----------------------------------------------------------------------------
+def gap_sweep_plot(rows, path, title=""):
+    rows = [r for r in rows if r["run"].get("history")]
+    if not rows:
+        return
+    _apply_style()
+    pairs = list(rows[0]["run"]["history"]["pairs"])
+    hs = sorted({r["h"] for r in rows}, reverse=True)
+    ps = sorted({r["p"] for r in rows})
+    fig, axes = plt.subplots(1, len(pairs), figsize=(fig_w_in * 1.25 * len(pairs), fig_h_in),
+                             squeeze=False)
+    for ax, pair in zip(axes[0], pairs):
+        for r in sorted(rows, key=lambda r: (r["p"], -r["h"])):
+            hist = r["run"]["history"]
+            g = gap_of(hist, pair)
+            frac = 100 * np.abs(hist["load"]) / max(np.abs(hist["load"]).max(), 1e-30)
+            ax.plot(frac, g / g[0], color=plot_colors[hs.index(r["h"]) % 4],
+                    ls=["-", "--", ":", "-."][ps.index(r["p"]) % 4],
+                    label=f"$p={r['p']}$, $h={r['h']:.3g}$")
+        ax.set(xlabel="Applied load [% of final]", ylabel="$g/g_0$", title=f"Gap closure ({pair})")
+        ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.6)
+        ax.legend(fontsize=8)
+    if title:
+        fig.suptitle(title, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def gap_vs_step_plot(rows, path):
+    """Load steps taken by each run (how the adaptive stepping behaved): load fraction vs step."""
+    rows = [r for r in rows if r["run"].get("history")]
+    if not rows:
+        return
+    _apply_style()
+    fig, ax = plt.subplots(figsize=(fig_w_in * 1.2, fig_h_in))
+    for i, r in enumerate(sorted(rows, key=lambda r: (r["p"], -r["h"]))):
+        hist = r["run"]["history"]
+        ax.plot(hist["steps"], 100 * np.abs(hist["load"]) / max(np.abs(hist["load"]).max(), 1e-30),
+                color=plot_colors[i % 4], ls=["-", "--"][i // 4 % 2],
+                label=f"$p={r['p']}$, $h={r['h']:.3g}$")
+    ax.set(xlabel="Load step", ylabel="Applied load [% of final]", title="Load stepping")
+    ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.6)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------------------
+# Material modulus as the sweep variable
+# ----------------------------------------------------------------------------
+def modulus_plots(rows, quantities, out, sfx, xlabel="Modulus $E$ (scaled body)"):
+    """quantity vs modulus, one line per (p, h) combination."""
+    _apply_style()
+    combos = sorted({(r["p"], r["h"]) for r in rows}, key=lambda c: (c[0], -c[1]))
+    for key, (yl, title, logy) in quantities.items():
+        if sum(r.get(key) is not None for r in rows) < 2:
+            continue
+        fig, ax = plt.subplots(figsize=(fig_w_in * 1.1, fig_h_in))
+        for i, (p, h) in enumerate(combos):
+            pts = sorted((r["E"], r[key]) for r in rows
+                         if r["p"] == p and r["h"] == h and r.get(key) is not None)
+            if len(pts) < 1:
+                continue
+            x, y = zip(*pts)
+            ax.plot(x, y, marker=markers[i % 6], color=plot_colors[i % 4],
+                    ls=["-", "--", ":"][i // 4 % 3], label=f"$p={p}$, $h={h:.3g}$")
+        ax.set(xlabel=xlabel, ylabel=yl, title=f"{title} vs. modulus")
+        ax.set_xscale("log")
+        if logy:
+            ax.set_yscale("log")
+        ax.grid(True, which="both", linestyle="--", linewidth=0.6, alpha=0.6)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(os.path.join(out, f"{key}_vs_modulus{sfx}.png"), dpi=200, bbox_inches="tight")
+        plt.close(fig)
+
+
+def gap_modulus_plot(rows, path):
+    """Gap closure g/g0 of every modulus (run with highest p, finest h of each modulus)."""
+    rows = [r for r in rows if r["run"].get("history")]
+    mods = sorted({r["mod"] for r in rows})
+    if len(mods) < 2:
+        return
+    _apply_style()
+    pairs = list(rows[0]["run"]["history"]["pairs"])
+    fig, axes = plt.subplots(1, len(pairs), figsize=(fig_w_in * 1.25 * len(pairs), fig_h_in),
+                             squeeze=False)
+    for ax, pair in zip(axes[0], pairs):
+        for i, m in enumerate(mods):
+            r = max((r for r in rows if r["mod"] == m), key=lambda r: (r["p"], -r["h"]))
+            hist = r["run"]["history"]
+            g = gap_of(hist, pair)
+            frac = 100 * np.abs(hist["load"]) / max(np.abs(hist["load"]).max(), 1e-30)
+            ax.plot(frac, g / g[0], color=plot_colors[i % 4], ls=["-", "--", ":"][i // 4 % 3],
+                    label=f"$E$ x {m:g}  ($p={r['p']}$, $h={r['h']:.3g}$)")
+        ax.set(xlabel="Applied load [% of final]", ylabel="$g/g_0$", title=f"Gap closure ({pair})")
+        ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.6)
+        ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def build_quantities(case, rows):
+    q = {"potential": ("Potential energy", "Potential energy", False), **COST}
+    if case == "hertz":
+        q["err"] = (r"Relative error $e_\sigma$ (%)", r"Error in $\sigma_{zz}$ vs. Hertz", True)
+    else:
+        for pair in rows[0]["run"].get("history", {}).get("pairs", {}):
+            q[f"gap_{pair}"] = (f"Final gap $g$ ({pair})", f"Final gap ({pair})", False)
+            q[f"closure_{pair}"] = (f"Gap closure [%] ({pair})", f"Gap closure ({pair})", False)
+    return q
+
+
+# ----------------------------------------------------------------------------
+# One case (cbox / monolith / hertz)
+# ----------------------------------------------------------------------------
+COST = {"time": ("Total time [s]", "Computational time", True),
+        "newton": ("Total Newton iterations", "Newton iterations", False),
+        "avg_newton": ("Avg. Newton / step", "Avg. Newton per step", False),
+        "steps": ("Load steps", "Load steps", False),
+        "disp_pct": ("Target reached [%]", "Target reached", False)}
+
+
+def plot_case(case, runs, out_root):
+    out = os.path.join(out_root, case)
+    os.makedirs(out, exist_ok=True)
+    by_reg = defaultdict(list)
+    for r in runs:
+        by_reg[r.get("reg_method", "")].append(make_row(r))
+
+    for reg, rows_reg in by_reg.items():
+        mods = sorted({r["mod"] for r in rows_reg})
+        groups = [(f"_s{m:g}" if len(mods) > 1 else "", [r for r in rows_reg if r["mod"] == m])
+                  for m in mods]
+        rsfx = f"_{reg}" if len(by_reg) > 1 else ""
+
+        if len(mods) > 1:
+            q = build_quantities(case, rows_reg)
+            q["potential_norm"] = (r"Potential energy / modulus scale", "Normalised potential energy", False)
+            modulus_plots(rows_reg, q, out, rsfx)
+            if case != "hertz":
+                gap_modulus_plot(rows_reg, os.path.join(out, f"gap_history_moduli{rsfx}.png"))
+            else:
+                hertz_modulus_plot([r["run"] for r in rows_reg], out, name=f"hertz{rsfx}")
+            print(f"[{case}] reg={reg or '-'}: modulus sweep over {mods}")
+
+        for gsfx, rows in groups:
+            sfx = rsfx + gsfx
+            kind = sweep_kind(rows)
+            print(f"[{case}] reg={reg or '-'}{gsfx}: {len(rows)} run(s), sweep type '{kind}'")
+            quantities = build_quantities(case, rows)
+
+            if kind == "check":
+                hist = rows[0]["run"].get("history")
+                if hist:
+                    plot_gap_history(hist, os.path.join(out, f"gap_history{sfx}.png"),
+                                     title=f"{case}: p={rows[0]['p']}, h={rows[0]['h']:.3g}")
+                continue
+            if kind == "repeat":
+                continue
+
+            quantity_plots(rows, kind, quantities, out, sfx)
+
+            # error against the finest/highest-order run (no analytic solution for cbox/monolith)
+            if case != "hertz" and len(rows) > 2:
+                ekeys = ["potential"] + [k for k in quantities if k.startswith("gap_")]
+                reference_errors(rows, ekeys)
+                eq = {f"err_{k}": ("Rel. difference to finest run (%)",
+                                   f"Convergence of {quantities[k][1].lower()}", True) for k in ekeys}
+                quantity_plots(rows, kind, eq, out, sfx)
+
+            if case != "hertz":
+                gap_sweep_plot(rows, os.path.join(out, f"gap_history_sweep{sfx}.png"),
+                               title=f"{case}: {kind}-sweep")
+                gap_vs_step_plot(rows, os.path.join(out, f"load_stepping{sfx}.png"))
+    print(f"[{case}] plots in {out}")
+
+
+def plot_sweep_main(argv=None):
+    ap = argparse.ArgumentParser(description=SWEEP_DOC, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("roots", nargs="+", help="results folders (searched recursively)")
+    ap.add_argument("--out", default=None, help="output folder (default: <first root>/sweep_plots)")
+    a = ap.parse_args(argv)
+
+    roots = [p for r in a.roots for p in (glob.glob(r) or [r]) if os.path.isdir(p)]
+    runs = load_runs(roots)
+    if not runs:
+        print("No run_summary.json found in:", a.roots)
+        return
+    out_root = a.out or os.path.join(roots[0], "sweep_plots")
+    os.makedirs(out_root, exist_ok=True)
+
+    by_case = defaultdict(list)
+    for r in runs:
+        by_case[r.get("case", "run")].append(r)
+    for case, rr in by_case.items():
+        plot_case(case, rr, out_root)
+
+    # cbox vs monolith overlay (finest mesh, highest p of each)
+    if "cbox" in by_case and "monolith" in by_case:
+        pick = {}
+        for c in ("cbox", "monolith"):
+            rr = [r for r in by_case[c] if r.get("history")]
+            if rr:
+                pick[c] = max(rr, key=lambda r: (r["fe_degree"], -r["mesh_h"]))["history"]
+        if len(pick) == 2:
+            for pair in next(iter(pick.values()))["pairs"]:
+                if all(pair in h["pairs"] for h in pick.values()):
+                    plot_gap_comparison(pick, os.path.join(out_root, f"compare_gap_{pair}.png"), pair=pair)
+
+
+if __name__ == "__main__":
+    plot_sweep_main()

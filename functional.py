@@ -1,4 +1,5 @@
 """FE tooling: elements, kinematics, SNES wrapper, stress post-processing, utilities."""
+import json
 import os
 import platform
 import time
@@ -71,6 +72,81 @@ def find_node_by_coordinates(mesh, target_coords):
 def cell_mean(f):
     """Cell-wise mean of a DG function (one value per cell)."""
     return f.x.array[f.function_space.dofmap.list].mean(axis=1)
+
+
+# ============================================================================
+# Edge tracking + per-run summary (cbox / monolith / hertz sweeps)
+# ============================================================================
+class EdgeTracker:
+    """Records the deformed position of probe points (reference coordinates) after every
+    accepted load step.  Works for 2D and 3D meshes and in parallel.
+
+    probes : {name: reference point}, e.g. {"bot_c": (1.0, 0.1), "top_c": (1.0, 0.4)}
+    pairs  : {label: (bottom_name, top_name)}; gap = y_top - y_bottom (deformed).
+    Use:  tr = EdgeTracker(mesh, u, probes, pairs);  tr.record(0, 0.0);  tr.record(n, load)
+          res["history"] = tr.history()
+    """
+
+    def __init__(self, mesh, u, probes, pairs, comm=None):
+        self.mesh, self.u = mesh, u
+        self.comm = comm or mesh.comm
+        self.gdim = mesh.geometry.dim
+        self.probes = {k: np.asarray(v, float) for k, v in probes.items()}
+        self.pairs = dict(pairs)
+        self._tree = geometry.bb_tree(mesh, mesh.topology.dim)
+        self.steps, self.load = [], []
+        self.pos = {k: [] for k in self.probes}
+
+    def _value(self, p):
+        pt = np.zeros((1, 3))
+        pt[0, :len(p)] = p
+        cand = geometry.compute_collisions_points(self._tree, pt)
+        cells = geometry.compute_colliding_cells(self.mesh, cand, pt).links(0)
+        n_loc = self.mesh.topology.index_map(self.mesh.topology.dim).size_local
+        cells = [c for c in cells if c < n_loc]
+        val, cnt = np.zeros(self.gdim), 0
+        if cells:
+            val = np.asarray(self.u.eval(pt, np.array(cells[:1], dtype=np.int32))).ravel()[:self.gdim]
+            cnt = 1
+        val = self.comm.allreduce(val, op=MPI.SUM)
+        cnt = self.comm.allreduce(cnt, op=MPI.SUM)
+        return val / cnt if cnt else np.full(self.gdim, np.nan)
+
+    def record(self, step, load):
+        self.steps.append(int(step))
+        self.load.append(float(load))
+        for k, p in self.probes.items():
+            self.pos[k].append(p[:self.gdim] + self._value(p))
+
+    def history(self):
+        return dict(steps=np.array(self.steps), load=np.array(self.load),
+                    pos={k: np.array(v) for k, v in self.pos.items()},
+                    ref={k: v[:self.gdim] for k, v in self.probes.items()},
+                    pairs=self.pairs)
+
+
+def write_run_summary(out_dir, case, res, **extra):
+    """Write <out_dir>/run_summary.json (rank 0): all scalar entries of the run_case result,
+    the edge-tracker history and `extra` (reg_method, k_reg, material, ...).
+    This is what plotting.plot_sweep_main consumes, so a sweep can be re-plotted offline."""
+    if MPI.COMM_WORLD.rank != 0:
+        return
+
+    def conv(o):
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        if isinstance(o, (np.integer,)):
+            return int(o)
+        if isinstance(o, (np.floating,)):
+            return float(o)
+        return str(o)
+
+    data = {k: v for k, v in res.items()
+            if v is None or isinstance(v, (bool, int, float, str, np.number))}
+    data.update(case=case, history=res.get("history"), **extra)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "run_summary.json"), "w") as f:
+        json.dump(data, f, default=conv)
 
 
 # ============================================================================

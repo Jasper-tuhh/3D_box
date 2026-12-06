@@ -176,6 +176,13 @@ def young_poisson(mat):
     return 9 * mu * K / (3 * K + mu), (3 * K - 2 * mu) / (2 * (3 * K + mu))
 
 
+def scaled_material(mu, K, scale=1.0, model="hartmann_neff"):
+    """Material whose shear AND bulk modulus are multiplied by `scale` (modulus sweeps).
+    Returns (mat, E) with E the resulting Young's modulus."""
+    mat = make_material(mu * scale, K * scale, model)
+    return mat, young_poisson(mat)[0]
+
+
 # ---- Compressible neo-Hookean ----
 def _neo_hooke_make(mu, K):
     return dict()
