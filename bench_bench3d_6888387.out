@@ -1,0 +1,22 @@
+node: g224  kernel: 4.18.0-553.186.1.el8_10.x86_64  glibc: ldd (GNU libc) 2.28
+CASE=cbox SWEEP=p MESHES=20x10 P_VALUES=2,3,4,5,6 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=<case default> REG_VALUE=10e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-06 20:20:07
+OS              : Linux 4.18.0-553.186.1.el8_10.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 32
+Python          : 3.12.16
+-----------------------------
+
+cbox3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2, 3, 4, 5, 6], meshes=[(20, 10)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+No run_summary.json found in: ['cbox3d_huhu_lulu', 'cbox_3d_*']

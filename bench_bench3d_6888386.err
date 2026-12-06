@@ -1,0 +1,432 @@
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 173, in <module>
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    sweep_main("monolith3d", run_case, default_meshes="20x10,40x20,60x30")
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 218, in sweep_main
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    res = run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/monolith_3d.py", line 143, in run_case
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+    return _create_form(form)
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _form(form)
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _form(form)
+           ^^^^^^^^^^^
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    ufcx_form, module, code = jit.ffcx_jit(
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 83, in mpi_jit
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    return _form(form)
+    return _form(form)
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    stats = solve_with_load_stepping(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/driver3d.py", line 88, in solve_with_load_stepping
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    problem = NonlinearPDE_SNESProblem(L, u, bcs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usertemp/skf/cvu7589/6888386/functional.py", line 202, in __init__
+    ufcx_form, module, code = jit.ffcx_jit(
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    self.L = form(F)
+             ^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 476, in form
+    return _create_form(form)
+           ^^^^^^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 468, in _create_form
+    return _form(form)
+           ^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/fem/forms.py", line 384, in _form
+    ufcx_form, module, code = jit.ffcx_jit(
+                              ^^^^^^^^^^^^^
+  File "/work/skf/cvu7589/envs/fenicsx/lib/python3.12/site-packages/dolfinx/jit.py", line 85, in mpi_jit
+    raise RuntimeError("JIT compilation failed on rank 0.")
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError(f"Failed JIT compilation of form: {error_msg}")
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+RuntimeError: Failed JIT compilation of form: /lib64/libm.so.6: version `GLIBC_2.29' not found (required by /usertemp/skf/cvu7589/6888386/cache/fenics/libffcx_forms_6047de0d18b23c96536a270f5938c05c8a16e180.cpython-312-x86_64-linux-gnu.so)
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.
+    raise RuntimeError("JIT compilation failed on rank 0.")
+RuntimeError: JIT compilation failed on rank 0.

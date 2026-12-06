@@ -1,0 +1,167 @@
+node: n078  kernel: 5.14.0-741.26.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=cbox SWEEP=h MESHES=20x10,40x20,60x30,80x40,100x50 P_VALUES=2 ZBC=free NZ=8 DEPTH=<2D width>
+MATERIAL_MODEL=<case default> REG_VALUE=10e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-02 23:47:13
+OS              : Linux 5.14.0-741.26.1.el9_9.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 128
+Python          : 3.12.16
+-----------------------------
+
+cbox3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30), (80, 40), (100, 50)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.31687 -> -0.33562: Newton failed: reason=-5, its=15, |F|=1.178e-03
+Step failed at disp -0.32625 -> -0.34031: Newton failed: reason=-5, its=15, |F|=2.405e-04
+Step failed at disp -0.32625 -> -0.33328: Newton failed: reason=-5, its=15, |F|=7.315e-08
+Step failed at disp -0.32625 -> -0.32977: Newton failed: reason=-5, its=15, |F|=2.575e-08
+Step failed at disp -0.32801 -> -0.33064: Newton failed: reason=-5, its=15, |F|=8.210e-08
+Step failed at disp -0.32801 -> -0.32933: Newton failed: reason=-5, its=15, |F|=1.161e-08
+Step failed at disp -0.32801 -> -0.32895: Newton failed: reason=-6, its=13, |F|=9.564e-09
+Minimum step size 9.375e-04 reached and still failing.
+1.546e-01       | 43.73          | 20           | 89             | 4.45               | 163.616        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 1.987897e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=1.300e-07
+Step failed at disp -0.30750 -> -0.32156: Newton failed: reason=-5, its=15, |F|=5.298e-07
+Step failed at disp -0.30750 -> -0.31453: Newton failed: reason=-5, its=15, |F|=4.953e-08
+Step failed at disp -0.31102 -> -0.31629: Newton failed: reason=-5, its=15, |F|=5.414e-08
+Step failed at disp -0.32354 -> -0.33244: Newton failed: reason=-5, its=15, |F|=7.648e-04
+Step failed at disp -0.32354 -> -0.32799: Newton failed: reason=-5, its=15, |F|=8.813e-08
+Step failed at disp -0.32354 -> -0.32576: Newton failed: reason=-5, its=15, |F|=9.460e-10
+Step failed at disp -0.32465 -> -0.32632: Newton failed: reason=-5, its=15, |F|=3.309e-08
+Step failed at disp -0.32559 -> -0.32700: Newton failed: reason=-5, its=15, |F|=4.920e-10
+Minimum step size 9.375e-04 reached and still failing.
+1.420e-01       | 43.41          | 24           | 117            | 4.88               | 1034.442       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 1.940865e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=2.707e-03
+Step failed at disp -0.29812 -> -0.30750: Newton failed: reason=-5, its=15, |F|=8.406e-09
+Step failed at disp -0.30984 -> -0.32039: Newton failed: reason=-5, its=15, |F|=3.056e-04
+Step failed at disp -0.31512 -> -0.32303: Newton failed: reason=-5, its=15, |F|=4.052e-08
+Step failed at disp -0.32500 -> -0.33390: Newton failed: reason=-5, its=15, |F|=7.973e-04
+Step failed at disp -0.32500 -> -0.32945: Newton failed: reason=-5, its=15, |F|=3.940e-07
+Step failed at disp -0.32500 -> -0.32723: Newton failed: reason=-5, its=15, |F|=8.844e-08
+Step failed at disp -0.32779 -> -0.33029: Newton failed: reason=-5, its=15, |F|=1.366e-07
+Step failed at disp -0.32779 -> -0.32904: Newton failed: reason=-6, its=11, |F|=5.894e-08
+Step failed at disp -0.32779 -> -0.32872: Newton failed: reason=-5, its=15, |F|=1.009e-08
+Minimum step size 9.375e-04 reached and still failing.
+1.395e-01       | 43.70          | 24           | 115            | 4.79               | 2708.357       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.963744e-05]
+--- cbox p=2, 88x40x8 hexahedron, 28160 cells, 731187 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=5.804e-03
+Step failed at disp -0.29812 -> -0.30750: Newton failed: reason=-5, its=15, |F|=6.421e-08
+Step failed at disp -0.30281 -> -0.30984: Newton failed: reason=-5, its=15, |F|=1.774e-09
+Step failed at disp -0.31160 -> -0.31951: Newton failed: reason=-5, its=15, |F|=5.979e-08
+Step failed at disp -0.31160 -> -0.31556: Newton failed: reason=-5, its=15, |F|=9.884e-08
+Step failed at disp -0.31160 -> -0.31358: Newton failed: reason=-5, its=15, |F|=1.535e-08
+Step failed at disp -0.31259 -> -0.31407: Newton failed: reason=-5, its=15, |F|=3.018e-08
+Step failed at disp -0.31259 -> -0.31353: Newton failed: reason=-5, its=15, |F|=4.530e-09
+Minimum step size 9.375e-04 reached and still failing.
+1.386e-01       | 41.68          | 21           | 86             | 4.10               | 4378.053       
+   [80x40x8, 28160 cells, 731187 dofs, potential = 1.773255e-05]
+--- cbox p=2, 110x50x8 hexahedron, 44000 cells, 1138371 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=1.089e-02
+Step failed at disp -0.29812 -> -0.30750: Newton failed: reason=-5, its=15, |F|=1.344e-08
+Step failed at disp -0.30281 -> -0.30984: Newton failed: reason=-5, its=15, |F|=7.709e-08
+Step failed at disp -0.30633 -> -0.31160: Newton failed: reason=-5, its=15, |F|=1.869e-08
+Step failed at disp -0.30896 -> -0.31292: Newton failed: reason=-5, its=15, |F|=1.711e-08
+Step failed at disp -0.31094 -> -0.31391: Newton failed: reason=-5, its=15, |F|=1.698e-08
+Step failed at disp -0.31243 -> -0.31465: Newton failed: reason=-5, its=15, |F|=6.591e-08
+Step failed at disp -0.31243 -> -0.31354: Newton failed: reason=-5, its=15, |F|=6.824e-09
+Step failed at disp -0.31243 -> -0.31336: Newton failed: reason=-5, its=15, |F|=7.457e-09
+Minimum step size 9.375e-04 reached and still failing.
+1.382e-01       | 41.66          | 22           | 99             | 4.50               | 8826.071       
+   [100x50x8, 44000 cells, 1138371 dofs, potential = 1.769658e-05]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu_lulu
+cbox3d: reg_method=huhu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30), (80, 40), (100, 50)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.31687 -> -0.33562: Newton failed: reason=-5, its=15, |F|=1.518e-06
+Step failed at disp -0.31687 -> -0.32625: Newton failed: reason=-5, its=15, |F|=6.759e-08
+Step failed at disp -0.32859 -> -0.33914: Newton failed: reason=-5, its=15, |F|=1.096e-07
+Step failed at disp -0.32859 -> -0.33387: Newton failed: reason=-5, its=15, |F|=9.386e-08
+Step failed at disp -0.32859 -> -0.33123: Newton failed: reason=-6, its=13, |F|=1.391e-08
+Step failed at disp -0.32991 -> -0.33189: Newton failed: reason=-5, its=15, |F|=1.997e-08
+Step failed at disp -0.33090 -> -0.33238: Newton failed: reason=-5, its=15, |F|=1.020e-07
+Step failed at disp -0.33090 -> -0.33184: Newton failed: reason=-5, its=15, |F|=8.020e-08
+Minimum step size 9.375e-04 reached and still failing.
+1.546e-01       | 44.12          | 22           | 93             | 4.23               | 173.948        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 2.025277e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=3.912e-04
+Step failed at disp -0.30750 -> -0.32156: Newton failed: reason=-5, its=15, |F|=7.498e-08
+Step failed at disp -0.30750 -> -0.31453: Newton failed: reason=-5, its=15, |F|=1.365e-08
+Step failed at disp -0.31102 -> -0.31629: Newton failed: reason=-5, its=15, |F|=8.457e-10
+Step failed at disp -0.32354 -> -0.33244: Newton failed: reason=-5, its=15, |F|=1.498e-07
+Step failed at disp -0.32354 -> -0.32799: Newton failed: reason=-5, its=15, |F|=7.344e-10
+Step failed at disp -0.32910 -> -0.33411: Newton failed: reason=-5, its=15, |F|=1.803e-07
+Step failed at disp -0.32910 -> -0.33160: Newton failed: reason=-5, its=15, |F|=4.685e-08
+Step failed at disp -0.33505 -> -0.33927: Newton failed: reason=-5, its=15, |F|=1.406e-07
+Step failed at disp -0.33716 -> -0.34033: Newton failed: reason=-5, its=15, |F|=1.600e-04
+Step failed at disp -0.33874 -> -0.34112: Newton failed: reason=-5, its=15, |F|=3.397e-07
+Step failed at disp -0.33993 -> -0.34171: Newton failed: reason=-5, its=15, |F|=2.637e-04
+Step failed at disp -0.33993 -> -0.34087: Newton failed: reason=-5, its=15, |F|=4.584e-08
+Minimum step size 9.375e-04 reached and still failing.
+1.420e-01       | 45.32          | 30           | 207            | 6.90               | 1619.230       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 2.127700e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=3.376e-03
+Step failed at disp -0.29812 -> -0.30750: Newton failed: reason=-5, its=15, |F|=3.956e-09
+Step failed at disp -0.30281 -> -0.30984: Newton failed: reason=-5, its=15, |F|=4.450e-10
+Step failed at disp -0.30633 -> -0.31160: Newton failed: reason=-5, its=15, |F|=8.736e-08
+Step failed at disp -0.30896 -> -0.31292: Newton failed: reason=-5, its=15, |F|=1.186e-08
+Step failed at disp -0.31094 -> -0.31391: Newton failed: reason=-5, its=15, |F|=2.420e-08
+Step failed at disp -0.31094 -> -0.31243: Newton failed: reason=-5, its=15, |F|=6.118e-09
+Step failed at disp -0.31094 -> -0.31188: Newton failed: reason=-5, its=15, |F|=1.604e-09
+Minimum step size 9.375e-04 reached and still failing.
+1.395e-01       | 41.46          | 21           | 82             | 3.90               | 2132.895       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.756404e-05]
+--- cbox p=2, 88x40x8 hexahedron, 28160 cells, 731187 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=3.932e-03
+Step failed at disp -0.30750 -> -0.32156: Newton failed: reason=-5, its=15, |F|=1.964e-03
+Step failed at disp -0.30750 -> -0.31453: Newton failed: reason=-5, its=15, |F|=4.948e-08
+Step failed at disp -0.30750 -> -0.31102: Newton failed: reason=-5, its=15, |F|=1.422e-08
+Step failed at disp -0.31189 -> -0.31585: Newton failed: reason=-5, its=15, |F|=2.777e-08
+Step failed at disp -0.31684 -> -0.32129: Newton failed: reason=-5, its=15, |F|=4.939e-08
+Step failed at disp -0.31684 -> -0.31906: Newton failed: reason=-5, its=15, |F|=1.032e-08
+Step failed at disp -0.32588 -> -0.33151: Newton failed: reason=-5, its=15, |F|=1.952e-06
+Step failed at disp -0.32588 -> -0.32869: Newton failed: reason=-5, its=15, |F|=1.624e-08
+Step failed at disp -0.32728 -> -0.32940: Newton failed: reason=-5, its=15, |F|=4.524e-08
+Step failed at disp -0.32834 -> -0.32992: Newton failed: reason=-5, its=15, |F|=1.383e-07
+Step failed at disp -0.32834 -> -0.32928: Newton failed: reason=-5, its=15, |F|=4.986e-08
+Minimum step size 9.375e-04 reached and still failing.
+1.386e-01       | 43.78          | 28           | 145            | 5.18               | 7047.378       
+   [80x40x8, 28160 cells, 731187 dofs, potential = 1.968286e-05]
+--- cbox p=2, 110x50x8 hexahedron, 44000 cells, 1138371 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29812 -> -0.31687: Newton failed: reason=-5, its=15, |F|=2.162e-06
+Step failed at disp -0.30750 -> -0.32156: Newton failed: reason=-5, its=15, |F|=1.329e-02
+Step failed at disp -0.30750 -> -0.31453: Newton failed: reason=-5, its=15, |F|=2.878e-07
+Step failed at disp -0.30750 -> -0.31102: Newton failed: reason=-5, its=15, |F|=8.787e-09
+Step failed at disp -0.31189 -> -0.31585: Newton failed: reason=-5, its=15, |F|=3.178e-08
+Step failed at disp -0.31189 -> -0.31387: Newton failed: reason=-5, its=15, |F|=6.381e-10
+Step failed at disp -0.31288 -> -0.31437: Newton failed: reason=-5, its=15, |F|=1.506e-08
+Step failed at disp -0.32050 -> -0.32525: Newton failed: reason=-5, its=15, |F|=2.635e-07
+Step failed at disp -0.32643 -> -0.33177: Newton failed: reason=-5, its=15, |F|=6.872e-06
+Step failed at disp -0.32643 -> -0.32910: Newton failed: reason=-5, its=15, |F|=8.544e-08
+Step failed at disp -0.32977 -> -0.33277: Newton failed: reason=-5, its=15, |F|=5.015e-07
+Step failed at disp -0.32977 -> -0.33127: Newton failed: reason=-5, its=15, |F|=9.016e-08
+Minimum step size 9.375e-04 reached and still failing.
+1.382e-01       | 43.97          | 29           | 186            | 6.41               | 14209.220      
+   [100x50x8, 44000 cells, 1138371 dofs, potential = 1.985161e-05]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu

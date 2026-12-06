@@ -1,0 +1,64 @@
+node: g211  kernel: 5.14.0-741.24.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=monolith SWEEP=p MESHES=20x10 P_VALUES=2,3,4,5,6 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=hartmann_neff REG_VALUE=10e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-06 20:19:26
+OS              : Linux 5.14.0-741.24.1.el9_9.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 28
+Python          : 3.12.16
+-----------------------------
+
+monolith3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2, 3, 4, 5, 6], meshes=[(20, 10)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=2, 20x10x8 hexahedron, 1600 cells, 43911 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=2.119e-06
+Step failed at disp -0.25781 -> -0.33281: Newton failed: reason=-5, its=15, |F|=1.144e-02
+Step failed at disp -0.29531 -> -0.35156: Newton failed: reason=-5, its=15, |F|=2.539e-06
+Step failed at disp -0.32344 -> -0.36562: Newton failed: reason=-5, its=15, |F|=2.299e-05
+Step failed at disp -0.34453 -> -0.37617: Newton failed: reason=-5, its=15, |F|=3.397e-03
+Step failed at disp -0.34453 -> -0.36035: Newton failed: reason=-5, its=15, |F|=1.340e-04
+Step failed at disp -0.34453 -> -0.35244: Newton failed: reason=-5, its=15, |F|=6.153e-06
+Step failed at disp -0.34453 -> -0.34849: Newton failed: reason=-5, its=15, |F|=7.108e-07
+Step failed at disp -0.34651 -> -0.34948: Newton failed: reason=-5, its=15, |F|=2.626e-06
+Step failed at disp -0.34651 -> -0.34799: Newton failed: reason=-5, its=15, |F|=1.358e-06
+Step failed at disp -0.34651 -> -0.34776: Newton failed: reason=-5, its=15, |F|=9.795e-07
+Minimum step size 1.250e-03 reached and still failing.
+2.739e-01       | 34.65          | 11           | 42             | 3.82               | 308.467        
+   [20x10x8, 1600 cells, 43911 dofs, potential = 3.801225e-03]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 3
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=3, 20x10x8 hexahedron, 1600 cells, 141825 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=3.215e-02
+Step failed at disp -0.25781 -> -0.33281: Newton failed: reason=-5, its=15, |F|=5.169e-01
+Step failed at disp -0.25781 -> -0.29531: Newton failed: reason=-5, its=15, |F|=7.440e-02
+Step failed at disp -0.25781 -> -0.27656: Newton failed: reason=-5, its=15, |F|=4.155e-07
+Step failed at disp -0.25781 -> -0.26719: Newton failed: reason=-5, its=15, |F|=1.427e-06
+Step failed at disp -0.25781 -> -0.26250: Newton failed: reason=-6, its=14, |F|=3.328e-08
+Step failed at disp -0.25781 -> -0.26016: Newton failed: reason=-5, its=15, |F|=8.128e-09
+Step failed at disp -0.25781 -> -0.25906: Newton failed: reason=-5, its=15, |F|=1.094e-09
+Minimum step size 1.250e-03 reached and still failing.
+2.739e-01       | 25.78          | 7            | 33             | 4.71               | 1724.642       
+   [20x10x8, 1600 cells, 141825 dofs, potential = 2.293485e-03]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 4
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=4, 20x10x8 hexahedron, 1600 cells, 328779 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=6.607e-01
+Step failed at disp -0.20781 -> -0.25781: Newton failed: reason=-5, its=15, |F|=4.744e-05
+Step failed at disp -0.23281 -> -0.27031: Newton failed: reason=-5, its=15, |F|=1.170e-06
+Step failed at disp -0.23281 -> -0.25156: Newton failed: reason=-5, its=15, |F|=2.833e-08
