@@ -116,10 +116,12 @@ def solve_with_load_stepping(L, u, bcs, disp, target, prm, emit=None, on_step=No
     say = emit if emit is not None else (lambda m: None)
 
     try:
-        while current > target and not aborted:
+        while (current - target) * target < 0 and not aborted:
             success = False
             for _ in range(prm["max_attempts"]):
-                nxt = max(current - step_size, target)
+                remaining = target - current
+                direction = np.sign(remaining)
+                nxt = current + direction * min(step_size, abs(remaining))
                 disp.value = nxt
                 u_prev.x.array[:] = u.x.array[:]
                 x = u.x.petsc_vec.copy()
@@ -142,7 +144,7 @@ def solve_with_load_stepping(L, u, bcs, disp, target, prm, emit=None, on_step=No
                     stats["load_steps"] += 1
                     n += 1
                     current = nxt
-                    if current <= prm["crit"]:
+                    if abs(current) >= abs(prm["crit"]):
                         inc = prm["inc_late"]
                     step_size = min(step_size * inc, max_step)
                     success = True
@@ -175,7 +177,6 @@ def solve_with_load_stepping(L, u, bcs, disp, target, prm, emit=None, on_step=No
         b.destroy()
     stats.update(current=current, time_snes=time_snes)
     return stats
-
 
 # ----------------------------------------------------------------------------
 # sweep driver (same log layout as the 2D scripts)

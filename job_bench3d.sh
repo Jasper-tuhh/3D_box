@@ -26,8 +26,8 @@ export OPENBLAS_NUM_THREADS=1
 export MPLBACKEND=Agg
 
 case "$CASE" in
-  cbox|monolith|profile80) ;;
-  *) echo "CASE must be cbox, monolith or profile80 (got '$CASE')"; exit 1 ;;
+  cbox|monbox|profile80) ;;
+  *) echo "CASE must be cbox, monbox or profile80 (got '$CASE')"; exit 1 ;;
 esac
 
 case "$CASE" in
@@ -53,7 +53,7 @@ cp "$SLURM_SUBMIT_DIR"/*.py "$MYWORKDIR"/
 cd "$MYWORKDIR"
 export XDG_CACHE_HOME="$MYWORKDIR/cache"; export HOME="$MYWORKDIR"; mkdir -p "$XDG_CACHE_HOME"
 
-RESULTDIR=$SLURM_SUBMIT_DIR/results3d_${CASE}_${SWEEP}_$SLURM_JOBID
+RESULTDIR=$SLURM_SUBMIT_DIR/3d_${CASE}_neg_dsplc_${SWEEP}_$SLURM_JOBID
 save_results() {
     mkdir -p "$RESULTDIR"
     cp -r ${CASE}3d_* ${CASE}_3d_* "$RESULTDIR"/ 2>/dev/null

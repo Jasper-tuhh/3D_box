@@ -1,0 +1,41 @@
+cbox3d: reg_method=huhu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=4.819e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=2.872e-10
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=1.003e-06
+Step failed at disp -0.28344 -> -0.29047: Newton failed: reason=-5, its=15, |F|=7.075e-08
+Step failed at disp -0.28344 -> -0.28695: Newton failed: reason=-5, its=15, |F|=4.730e-11
+Step failed at disp -0.28344 -> -0.28520: Newton failed: reason=-5, its=15, |F|=4.318e-10
+Step failed at disp -0.28344 -> -0.28469: Newton failed: reason=-5, its=15, |F|=1.190e-10
+Minimum step size 1.250e-03 reached and still failing.
+1.546e-01       | 28.34          | 14           | 43             | 3.07               | 237.446        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 1.467103e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=9.359e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=2.166e-08
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=6.630e-04
+Step failed at disp -0.27875 -> -0.28344: Newton failed: reason=-5, its=15, |F|=4.237e-09
+Step failed at disp -0.28461 -> -0.28988: Newton failed: reason=-5, its=15, |F|=3.938e-03
+Step failed at disp -0.28461 -> -0.28725: Newton failed: reason=-5, its=15, |F|=1.291e-06
+Step failed at disp -0.28461 -> -0.28593: Newton failed: reason=-5, its=15, |F|=6.655e-09
+Step failed at disp -0.28461 -> -0.28586: Newton failed: reason=-5, its=15, |F|=1.727e-09
+Minimum step size 1.250e-03 reached and still failing.
+1.420e-01       | 28.46          | 15           | 59             | 3.93               | 1310.897       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 1.467059e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=1.719e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=1.350e-06
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=1.548e-03
+Step failed at disp -0.27875 -> -0.28344: Newton failed: reason=-5, its=15, |F|=1.179e-08
+Step failed at disp -0.28109 -> -0.28461: Newton failed: reason=-5, its=15, |F|=1.143e-08
+Step failed at disp -0.28109 -> -0.28285: Newton failed: reason=-5, its=15, |F|=4.649e-09
+Step failed at disp -0.28109 -> -0.28234: Newton failed: reason=-5, its=15, |F|=1.273e-09
+Minimum step size 1.250e-03 reached and still failing.
+1.395e-01       | 28.11          | 14           | 50             | 3.57               | 2989.420       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.425924e-05]
+----------------------------------------------------------------------------------------------------

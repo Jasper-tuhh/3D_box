@@ -40,7 +40,7 @@ WALL_BOT, WALL_TOP = 0.1, 0.4                       # inner wall surfaces (y)
 
 # model parameters of the 2D script
 MU, K, GAMMA = 5 / 14, 5 / 3, 1.0e-7
-TARGET = 1 # wanted displacement
+TARGET = -1 # wanted displacement
 PRM = dict(Nsteps=100, Nsteps_min=40, Nsteps_max=800, crit=-0.8, inc=1.5, inc_late=1.1,
            dec=0.5, max_attempts=10,
            max_it=int(os.environ.get("NEWTON_MAXIT", "15")),
@@ -50,7 +50,7 @@ PRM = dict(Nsteps=100, Nsteps_min=40, Nsteps_max=800, crit=-0.8, inc=1.5, inc_la
            linesearch="bt")
 
 
-def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False,
+def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=True,
              mod_scale=1.0):
     """mod_scale multiplies the shear and bulk modulus (MU, K) of the body AND, through
     gamma*psi_2, the third medium; k_reg is used as given (the driver decides whether it follows)."""

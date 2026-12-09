@@ -1,0 +1,2 @@
+/usertemp/skf/cvu7589/6892159/plotting.py:61: UserWarning: Data has no positive values, and therefore cannot be log-scaled.
+  ax.set_yscale("log")

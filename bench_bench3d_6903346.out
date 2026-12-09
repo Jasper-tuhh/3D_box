@@ -1,0 +1,103 @@
+node: g205  kernel: 5.14.0-741.24.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=cbox SWEEP=h MESHES=20x10,40x20,60x30 P_VALUES=2 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=hartmann_neff REG_VALUE=10e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-08 23:35:53
+OS              : Linux 5.14.0-741.24.1.el9_9.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 28
+Python          : 3.12.16
+-----------------------------
+
+cbox3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=1.392e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=2.743e-09
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=1.219e-08
+Step failed at disp -0.28344 -> -0.29047: Newton failed: reason=-5, its=15, |F|=1.123e-07
+Step failed at disp -0.28344 -> -0.28695: Newton failed: reason=-5, its=15, |F|=3.250e-09
+Step failed at disp -0.28344 -> -0.28520: Newton failed: reason=-5, its=15, |F|=1.207e-09
+Step failed at disp -0.28344 -> -0.28469: Newton failed: reason=-5, its=15, |F|=3.138e-10
+Minimum step size 1.250e-03 reached and still failing.
+1.546e-01       | 28.34          | 14           | 44             | 3.14               | 248.000        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 1.467093e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=1.099e-02
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=1.516e-07
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=2.028e-08
+Step failed at disp -0.28344 -> -0.29047: Newton failed: reason=-5, its=15, |F|=1.735e-03
+Step failed at disp -0.28344 -> -0.28695: Newton failed: reason=-5, its=15, |F|=4.512e-05
+Step failed at disp -0.28344 -> -0.28520: Newton failed: reason=-5, its=15, |F|=6.322e-09
+Step failed at disp -0.28469 -> -0.28656: Newton failed: reason=-5, its=15, |F|=4.013e-08
+Minimum step size 1.250e-03 reached and still failing.
+1.420e-01       | 28.47          | 15           | 57             | 3.80               | 1145.026       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 1.467873e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu_lulu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=1.518e-02
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=8.328e-09
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=2.139e-06
+Step failed at disp -0.28344 -> -0.29047: Newton failed: reason=-5, its=15, |F|=4.804e-03
+Step failed at disp -0.28344 -> -0.28695: Newton failed: reason=-5, its=15, |F|=3.351e-08
+Step failed at disp -0.28520 -> -0.28783: Newton failed: reason=-5, its=15, |F|=6.620e-08
+Step failed at disp -0.28520 -> -0.28651: Newton failed: reason=-5, its=15, |F|=3.205e-08
+Step failed at disp -0.28520 -> -0.28645: Newton failed: reason=-5, its=15, |F|=2.063e-08
+Minimum step size 1.250e-03 reached and still failing.
+1.395e-01       | 28.52          | 15           | 63             | 4.20               | 3445.453       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.469193e-05]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu_lulu
+cbox3d: reg_method=huhu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=4.819e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=2.872e-10
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=1.003e-06
+Step failed at disp -0.28344 -> -0.29047: Newton failed: reason=-5, its=15, |F|=7.075e-08
+Step failed at disp -0.28344 -> -0.28695: Newton failed: reason=-5, its=15, |F|=4.730e-11
+Step failed at disp -0.28344 -> -0.28520: Newton failed: reason=-5, its=15, |F|=4.318e-10
+Step failed at disp -0.28344 -> -0.28469: Newton failed: reason=-5, its=15, |F|=1.190e-10
+Minimum step size 1.250e-03 reached and still failing.
+1.546e-01       | 28.34          | 14           | 43             | 3.07               | 237.446        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 1.467103e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=9.359e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=2.166e-08
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=6.630e-04
+Step failed at disp -0.27875 -> -0.28344: Newton failed: reason=-5, its=15, |F|=4.237e-09
+Step failed at disp -0.28461 -> -0.28988: Newton failed: reason=-5, its=15, |F|=3.938e-03
+Step failed at disp -0.28461 -> -0.28725: Newton failed: reason=-5, its=15, |F|=1.291e-06
+Step failed at disp -0.28461 -> -0.28593: Newton failed: reason=-5, its=15, |F|=6.655e-09
+Step failed at disp -0.28461 -> -0.28586: Newton failed: reason=-5, its=15, |F|=1.727e-09
+Minimum step size 1.250e-03 reached and still failing.
+1.420e-01       | 28.46          | 15           | 59             | 3.93               | 1310.897       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 1.467059e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=1.719e-03
+Step failed at disp -0.27250 -> -0.28500: Newton failed: reason=-5, its=15, |F|=1.350e-06
+Step failed at disp -0.27875 -> -0.28812: Newton failed: reason=-5, its=15, |F|=1.548e-03
+Step failed at disp -0.27875 -> -0.28344: Newton failed: reason=-5, its=15, |F|=1.179e-08
+Step failed at disp -0.28109 -> -0.28461: Newton failed: reason=-5, its=15, |F|=1.143e-08
+Step failed at disp -0.28109 -> -0.28285: Newton failed: reason=-5, its=15, |F|=4.649e-09
+Step failed at disp -0.28109 -> -0.28234: Newton failed: reason=-5, its=15, |F|=1.273e-09
+Minimum step size 1.250e-03 reached and still failing.
+1.395e-01       | 28.11          | 14           | 50             | 3.57               | 2989.420       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.425924e-05]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu
+[cbox] reg=huhu: 3 run(s), sweep type 'h'
+[cbox] reg=huhu_lulu: 3 run(s), sweep type 'h'
+[cbox] plots in /usertemp/skf/cvu7589/6903346/cbox3d_sweep_plots/cbox
