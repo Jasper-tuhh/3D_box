@@ -1,0 +1,128 @@
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+Traceback (most recent call last):
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from .plotting import create_plots, from_log
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+    from .plotting import create_plots, from_log
+IndentationError: unexpected indent
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+Traceback (most recent call last):
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from .plotting import create_plots, from_log
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from .plotting import create_plots, from_log
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+IndentationError: unexpected indent
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925484/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925484/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent
+  File "/usertemp/skf/cvu7589/6925484/src/plotting.py", line 484
+    row = dict(p=r["fe_degree"], h=float(f"{r['mesh_h']:.6g}"),
+IndentationError: unexpected indent

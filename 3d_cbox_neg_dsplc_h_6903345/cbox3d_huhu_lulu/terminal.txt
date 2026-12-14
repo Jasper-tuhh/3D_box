@@ -1,0 +1,48 @@
+cbox3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29750 -> -0.32250: Newton failed: reason=-5, its=15, |F|=1.435e-07
+Step failed at disp -0.31000 -> -0.32875: Newton failed: reason=-5, its=15, |F|=1.249e-07
+Step failed at disp -0.31938 -> -0.33344: Newton failed: reason=-5, its=15, |F|=2.723e-07
+Step failed at disp -0.32641 -> -0.33695: Newton failed: reason=-5, its=15, |F|=3.287e-07
+Step failed at disp -0.32641 -> -0.33168: Newton failed: reason=-5, its=15, |F|=6.501e-08
+Step failed at disp -0.32641 -> -0.32904: Newton failed: reason=-5, its=15, |F|=2.002e-08
+Step failed at disp -0.32772 -> -0.32970: Newton failed: reason=-5, its=15, |F|=2.037e-08
+Step failed at disp -0.32772 -> -0.32897: Newton failed: reason=-5, its=15, |F|=9.401e-09
+Minimum step size 1.250e-03 reached and still failing.
+1.546e-01       | 32.77          | 17           | 80             | 4.71               | 312.793        
+   [20x10x8, 1760 cells, 48195 dofs, potential = 1.984272e-05]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.29750 -> -0.32250: Newton failed: reason=-5, its=15, |F|=4.052e-03
+Step failed at disp -0.31000 -> -0.32875: Newton failed: reason=-5, its=15, |F|=8.391e-07
+Step failed at disp -0.31000 -> -0.31938: Newton failed: reason=-5, its=15, |F|=1.712e-08
+Step failed at disp -0.31469 -> -0.32172: Newton failed: reason=-5, its=15, |F|=7.429e-10
+Step failed at disp -0.31820 -> -0.32348: Newton failed: reason=-5, its=15, |F|=2.477e-08
+Step failed at disp -0.32084 -> -0.32479: Newton failed: reason=-5, its=15, |F|=2.689e-11
+Step failed at disp -0.32282 -> -0.32578: Newton failed: reason=-5, its=15, |F|=1.162e-08
+Step failed at disp -0.32430 -> -0.32653: Newton failed: reason=-5, its=15, |F|=3.352e-08
+Step failed at disp -0.32743 -> -0.33024: Newton failed: reason=-5, its=15, |F|=1.767e-07
+Step failed at disp -0.32743 -> -0.32883: Newton failed: reason=-5, its=15, |F|=1.812e-08
+Minimum step size 1.250e-03 reached and still failing.
+1.420e-01       | 32.74          | 21           | 105            | 5.00               | 1678.844       
+   [40x20x8, 7040 cells, 186099 dofs, potential = 1.964224e-05]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 413763 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+Step failed at disp -0.27250 -> -0.29750: Newton failed: reason=-5, its=15, |F|=5.383e-09
+Step failed at disp -0.30375 -> -0.32875: Newton failed: reason=-5, its=15, |F|=2.025e-02
+Step failed at disp -0.30375 -> -0.31625: Newton failed: reason=-5, its=15, |F|=2.146e-06
+Step failed at disp -0.31000 -> -0.31937: Newton failed: reason=-5, its=15, |F|=2.817e-07
+Step failed at disp -0.31000 -> -0.31469: Newton failed: reason=-5, its=15, |F|=2.171e-09
+Step failed at disp -0.31586 -> -0.32113: Newton failed: reason=-5, its=15, |F|=1.657e-08
+Step failed at disp -0.32245 -> -0.32838: Newton failed: reason=-5, its=15, |F|=2.455e-07
+Step failed at disp -0.32542 -> -0.32987: Newton failed: reason=-5, its=15, |F|=1.739e-07
+Step failed at disp -0.32764 -> -0.33098: Newton failed: reason=-5, its=15, |F|=1.755e-07
+Step failed at disp -0.32764 -> -0.32931: Newton failed: reason=-5, its=15, |F|=1.210e-07
+Step failed at disp -0.32764 -> -0.32889: Newton failed: reason=-6, its=11, |F|=4.352e-08
+Minimum step size 1.250e-03 reached and still failing.
+1.395e-01       | 32.76          | 21           | 106            | 5.05               | 4995.396       
+   [60x30x8, 15840 cells, 413763 dofs, potential = 1.961902e-05]
+----------------------------------------------------------------------------------------------------

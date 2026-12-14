@@ -1,0 +1,52 @@
+monolith3d: reg_method=huhu, k=1.0e-09, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=2, 20x10x8 hexahedron, 1600 cells, 43911 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=8.916e-06
+Step failed at disp -0.25781 -> -0.33281: Newton failed: reason=-5, its=15, |F|=1.626e-02
+Step failed at disp -0.29531 -> -0.35156: Newton failed: reason=-5, its=15, |F|=5.057e-06
+Step failed at disp -0.32344 -> -0.36562: Newton failed: reason=-5, its=15, |F|=2.354e-04
+Step failed at disp -0.34453 -> -0.37617: Newton failed: reason=-5, its=15, |F|=4.080e-03
+Step failed at disp -0.34453 -> -0.36035: Newton failed: reason=-5, its=15, |F|=1.192e-04
+Step failed at disp -0.34453 -> -0.35244: Newton failed: reason=-5, its=15, |F|=5.812e-06
+Step failed at disp -0.34453 -> -0.34849: Newton failed: reason=-5, its=15, |F|=5.642e-07
+Step failed at disp -0.34651 -> -0.34948: Newton failed: reason=-6, its=13, |F|=2.389e-06
+Step failed at disp -0.34651 -> -0.34799: Newton failed: reason=-6, its=14, |F|=7.590e-07
+Step failed at disp -0.34651 -> -0.34776: Newton failed: reason=-5, its=15, |F|=4.269e-07
+Minimum step size 1.250e-03 reached and still failing.
+2.739e-01       | 34.65          | 11           | 42             | 3.82               | 315.749        
+   [20x10x8, 1600 cells, 43911 dofs, potential = 3.801225e-03]
+--- monolith p=2, 40x20x8 hexahedron, 6400 cells, 169371 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=1.262e-04
+Step failed at disp -0.25781 -> -0.33281: Newton failed: reason=-5, its=15, |F|=1.533e-02
+Step failed at disp -0.29531 -> -0.35156: Newton failed: reason=-5, its=15, |F|=4.471e-05
+Step failed at disp -0.32344 -> -0.36562: Newton failed: reason=-5, its=15, |F|=2.637e-01
+Step failed at disp -0.32344 -> -0.34453: Newton failed: reason=-5, its=15, |F|=3.342e-05
+Step failed at disp -0.33398 -> -0.34980: Newton failed: reason=-5, its=15, |F|=2.468e-04
+Step failed at disp -0.33398 -> -0.34189: Newton failed: reason=-6, its=11, |F|=9.825e-07
+Step failed at disp -0.33794 -> -0.34387: Newton failed: reason=-5, its=15, |F|=4.392e-05
+Step failed at disp -0.33794 -> -0.34091: Newton failed: reason=-6, its=8, |F|=4.912e-08
+Step failed at disp -0.33942 -> -0.34165: Newton failed: reason=-6, its=8, |F|=5.301e-07
+Step failed at disp -0.33942 -> -0.34067: Newton failed: reason=-5, its=15, |F|=1.411e-09
+Minimum step size 1.250e-03 reached and still failing.
+2.562e-01       | 33.94          | 12           | 43             | 3.58               | 1214.737       
+   [40x20x8, 6400 cells, 169371 dofs, potential = 3.622446e-03]
+--- monolith p=2, 60x30x8 hexahedron, 14400 cells, 376431 dofs, huhu k=1.0e-09, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+Step failed at disp -0.20781 -> -0.30781: Newton failed: reason=-5, its=15, |F|=1.390e-04
+Step failed at disp -0.25781 -> -0.33281: Newton failed: reason=-5, its=15, |F|=1.281e-02
+Step failed at disp -0.29531 -> -0.35156: Newton failed: reason=-5, its=15, |F|=4.770e-05
+Step failed at disp -0.32344 -> -0.36562: Newton failed: reason=-5, its=15, |F|=3.710e-01
+Step failed at disp -0.32344 -> -0.34453: Newton failed: reason=-5, its=15, |F|=1.359e-04
+Step failed at disp -0.33398 -> -0.34980: Newton failed: reason=-5, its=15, |F|=2.788e-04
+Step failed at disp -0.33398 -> -0.34189: Newton failed: reason=-5, its=15, |F|=3.302e-07
+Step failed at disp -0.33794 -> -0.34387: Newton failed: reason=-5, its=15, |F|=2.570e-05
+Step failed at disp -0.33794 -> -0.34091: Newton failed: reason=-5, its=15, |F|=1.063e-06
+Step failed at disp -0.33794 -> -0.33942: Newton failed: reason=-6, its=12, |F|=7.827e-09
+Step failed at disp -0.33919 -> -0.34106: Newton failed: reason=-5, its=15, |F|=2.747e-06
+Minimum step size 1.250e-03 reached and still failing.
+2.528e-01       | 33.92          | 12           | 44             | 3.67               | 3230.123       
+   [60x30x8, 14400 cells, 376431 dofs, potential = 3.606036e-03]
+----------------------------------------------------------------------------------------------------

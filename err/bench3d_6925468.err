@@ -1,0 +1,146 @@
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from .plotting import create_plots, from_log
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    from .plotting import create_plots, from_log
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+    from .plotting import create_plots, from_log
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+Traceback (most recent call last):
+  File "/usertemp/skf/cvu7589/6925468/cbox_3d.py", line 27, in <module>
+    from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+  File "/usertemp/skf/cvu7589/6925468/src/driver3d.py", line 33, in <module>
+    from .plotting import create_plots, from_log
+  File "/usertemp/skf/cvu7589/6925468/src/plotting.py", line 45
+    """h -> label. Uses 'Nx�Ny' if the rows carry it, otherwise a decimal with
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: (unicode error) 'utf-8' codec can't decode byte 0xd7 in position 20: invalid continuation byte
+cp: cannot create directory '/work/skf/cvu7589/3D_box/3d_cbox_DG_neg_dsplc_h_6925468/code/': No such file or directory
+cp: cannot create regular file '/work/skf/cvu7589/3D_box/3d_cbox_DG_neg_dsplc_h_6925468/code/': No such file or directory

@@ -1,0 +1,16 @@
+cbox3d: reg_method=huhu, k=1.0e-10, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 142560 dofs, huhu k=1.0e-10, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 100.00         | 42           | 0              | 0.00               | 17.921         
+   [20x10x8, 1760 cells, 142560 dofs, potential = 0.000000e+00]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 570240 dofs, huhu k=1.0e-10, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 100.00         | 42           | 0              | 0.00               | 1.624          
+   [40x20x8, 7040 cells, 570240 dofs, potential = 0.000000e+00]
+--- cbox p=2, 66x30x8 hexahedron, 15840 cells, 1283040 dofs, huhu k=1.0e-10, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.395e-01       | 100.00         | 42           | 0              | 0.00               | 3.501          
+   [60x30x8, 15840 cells, 1283040 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------

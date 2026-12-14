@@ -21,17 +21,17 @@ from dolfinx.fem import (Constant, Function, dirichletbc, functionspace,
                          locate_dofs_topological, assemble_scalar, form)
 from ufl import Measure, TestFunction, derivative
 
-from methods import scaled_material, huhu_lulu_regularization, huhu_regularization
-from functional_3d import kinematics_3d, psi_3d, psi_2_3d
-from functional import EdgeTracker, write_run_summary
-from driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
+from src.methods import scaled_material, huhu_lulu_regularization, huhu_regularization
+from src.functional_3d import kinematics_3d, psi_3d, psi_2_3d
+from src.functional import EdgeTracker, write_run_summary
+from src.driver3d import (make_box_mesh, dofs_on_edges, z_support_bcs,
                       solve_with_load_stepping, sweep_main)
 
 MATERIAL_MODEL = os.environ.get("MATERIAL_MODEL", "neo_hooke")
 CELL_TYPE = os.environ.get("CELL_TYPE", "hexahedron")
 ZBC = os.environ.get("ZBC", "free")
 NZ = int(os.environ.get("NZ", "8"))
-WRITE_EVERY = int(os.environ.get("WRITE_EVERY", "10"))
+WRITE_EVERY = int(os.environ.get("WRITE_EVERY", "100"))
 L_LAYER = 0.1                                   # extra medium layer on the right (2D: L_layer)
 DEPTH = float(os.environ["DEPTH"]) if "DEPTH" in os.environ else 1.0 + L_LAYER
 
@@ -40,7 +40,7 @@ WALL_BOT, WALL_TOP = 0.1, 0.4                       # inner wall surfaces (y)
 
 # model parameters of the 2D script
 MU, K, GAMMA = 5 / 14, 5 / 3, 1.0e-7
-TARGET = 1 # wanted displacement
+TARGET = -1 # wanted displacement
 PRM = dict(Nsteps=100, Nsteps_min=40, Nsteps_max=800, crit=-0.8, inc=1.5, inc_late=1.1,
            dec=0.5, max_attempts=10,
            max_it=int(os.environ.get("NEWTON_MAXIT", "15")),
@@ -50,7 +50,7 @@ PRM = dict(Nsteps=100, Nsteps_min=40, Nsteps_max=800, crit=-0.8, inc=1.5, inc_la
            linesearch="bt")
 
 
-def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False,
+def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=True,
              mod_scale=1.0):
     """mod_scale multiplies the shear and bulk modulus (MU, K) of the body AND, through
     gamma*psi_2, the third medium; k_reg is used as given (the driver decides whether it follows)."""
@@ -71,7 +71,7 @@ def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False,
     num_local_cells = mesh0.topology.index_map(tdim).size_local
     h = comm.allreduce(float(np.min(mesh0.h(tdim, np.arange(num_local_cells)))), op=MPI.MIN)
 
-    Vu = functionspace(mesh0, ("Lagrange", fe_degree, (mesh0.geometry.dim,)))
+    Vu = functionspace(mesh0, ("DG", fe_degree, (mesh0.geometry.dim,)))
     v = TestFunction(Vu)
     u = Function(Vu, name="displacement")
 
@@ -136,7 +136,7 @@ def run_case(Nx, Ny, fe_degree, reg_method, k_reg, out_dir, emit, verbose=False,
         tracker.record(n, d)
         if n % WRITE_EVERY == 0:
             writer.write(float(n))
-
+            
     writer = VTXWriter(comm, os.path.join(out_dir, "results_u.bp"), [u], engine="BP4")
     try:
         writer.write(0.0)

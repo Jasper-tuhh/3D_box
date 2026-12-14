@@ -1,0 +1,95 @@
+node: g190  kernel: 5.14.0-741.24.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=cbox SWEEP=hp MESHES=20x10,40x20 P_VALUES=2,3,4 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=<case default> REG_VALUE=10e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-07 11:25:02
+OS              : Linux 5.14.0-741.24.1.el9_9.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 56
+Python          : 3.12.16
+-----------------------------
+
+cbox3d: reg_method=huhu_lulu, k=1.0e-09, degrees=[2, 3, 4], meshes=[(20, 10), (40, 20)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 27.957         
+   [20x10x8, 1760 cells, 48195 dofs, potential = 0.000000e+00]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.148          
+   [40x20x8, 7040 cells, 186099 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 3
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=3, 22x10x8 hexahedron, 1760 cells, 155775 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 19.359         
+   [20x10x8, 1760 cells, 155775 dofs, potential = 0.000000e+00]
+--- cbox p=3, 44x20x8 hexahedron, 7040 cells, 608475 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.230          
+   [40x20x8, 7040 cells, 608475 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 4
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=4, 22x10x8 hexahedron, 1760 cells, 361251 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 24.648         
+   [20x10x8, 1760 cells, 361251 dofs, potential = 0.000000e+00]
+--- cbox p=4, 44x20x8 hexahedron, 7040 cells, 1419363 dofs, huhu_lulu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.537          
+   [40x20x8, 7040 cells, 1419363 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu_lulu
+cbox3d: reg_method=huhu, k=1.0e-09, degrees=[2, 3, 4], meshes=[(20, 10), (40, 20)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=2, 22x10x8 hexahedron, 1760 cells, 48195 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 21.550         
+   [20x10x8, 1760 cells, 48195 dofs, potential = 0.000000e+00]
+--- cbox p=2, 44x20x8 hexahedron, 7040 cells, 186099 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.116          
+   [40x20x8, 7040 cells, 186099 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 3
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=3, 22x10x8 hexahedron, 1760 cells, 155775 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 17.475         
+   [20x10x8, 1760 cells, 155775 dofs, potential = 0.000000e+00]
+--- cbox p=3, 44x20x8 hexahedron, 7040 cells, 608475 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.237          
+   [40x20x8, 7040 cells, 608475 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+
+Polynomial degree p = 4
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- cbox p=4, 22x10x8 hexahedron, 1760 cells, 361251 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.546e-01       | 0.00           | 0            | 0              | 0.00               | 23.697         
+   [20x10x8, 1760 cells, 361251 dofs, potential = 0.000000e+00]
+--- cbox p=4, 44x20x8 hexahedron, 7040 cells, 1419363 dofs, huhu k=1.0e-09, neo_hooke, ZBC=free, depth=1.1, modulus x1 (mu=0.3571, K=1.667, E=1) ---
+1.420e-01       | 0.00           | 0            | 0              | 0.00               | 0.550          
+   [40x20x8, 7040 cells, 1419363 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./cbox3d_huhu
+[cbox] reg=huhu: 6 run(s), sweep type 'hp'
+[cbox] reg=huhu_lulu: 6 run(s), sweep type 'hp'
+[cbox] plots in /usertemp/skf/cvu7589/6892006/cbox3d_sweep_plots/cbox

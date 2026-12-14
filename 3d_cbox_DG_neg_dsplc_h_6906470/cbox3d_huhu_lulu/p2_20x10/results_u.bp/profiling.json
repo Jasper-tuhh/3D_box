@@ -1,0 +1,18 @@
+[
+{ "rank": 0, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 619590, "mkdir_mus": 82, "aggregation_mus": 0, "meta_sort_merge_mus": 253, "minmax_mus": 5954, "memcpy_mus": 82, "buffering_mus": 15597, "transport_0": { "type": "File_POSIX", "close_mus": 14, "write_mus": 4359, "open_mus": 79}, "transport_1": { "type": "File_POSIX", "close_mus": 0, "write_mus": 30, "open_mus": 33} },
+{ "rank": 1, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 633624, "mkdir_mus": 870, "aggregation_mus": 0, "meta_sort_merge_mus": 35, "minmax_mus": 6061, "memcpy_mus": 221, "buffering_mus": 17167 },
+{ "rank": 2, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 647728, "mkdir_mus": 899, "aggregation_mus": 0, "meta_sort_merge_mus": 121, "minmax_mus": 6043, "memcpy_mus": 215, "buffering_mus": 17305 },
+{ "rank": 3, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 721774, "mkdir_mus": 889, "aggregation_mus": 0, "meta_sort_merge_mus": 585, "minmax_mus": 4697, "memcpy_mus": 227, "buffering_mus": 17753 },
+{ "rank": 4, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 711196, "mkdir_mus": 886, "aggregation_mus": 0, "meta_sort_merge_mus": 901, "minmax_mus": 6011, "memcpy_mus": 205, "buffering_mus": 18020 },
+{ "rank": 5, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 700618, "mkdir_mus": 864, "aggregation_mus": 0, "meta_sort_merge_mus": 962, "minmax_mus": 4741, "memcpy_mus": 195, "buffering_mus": 17994 },
+{ "rank": 6, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 690040, "mkdir_mus": 868, "aggregation_mus": 0, "meta_sort_merge_mus": 1035, "minmax_mus": 5974, "memcpy_mus": 190, "buffering_mus": 17897 },
+{ "rank": 7, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 651254, "mkdir_mus": 882, "aggregation_mus": 0, "meta_sort_merge_mus": 1319, "minmax_mus": 4727, "memcpy_mus": 203, "buffering_mus": 18516 },
+{ "rank": 8, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 725300, "mkdir_mus": 878, "aggregation_mus": 0, "meta_sort_merge_mus": 1620, "minmax_mus": 6072, "memcpy_mus": 211, "buffering_mus": 18729 },
+{ "rank": 9, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 637150, "mkdir_mus": 890, "aggregation_mus": 0, "meta_sort_merge_mus": 1499, "minmax_mus": 4757, "memcpy_mus": 195, "buffering_mus": 18566 },
+{ "rank": 10, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 658306, "mkdir_mus": 878, "aggregation_mus": 0, "meta_sort_merge_mus": 1543, "minmax_mus": 4668, "memcpy_mus": 182, "buffering_mus": 18619 },
+{ "rank": 11, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 623046, "mkdir_mus": 870, "aggregation_mus": 0, "meta_sort_merge_mus": 1518, "minmax_mus": 4826, "memcpy_mus": 166, "buffering_mus": 18564 },
+{ "rank": 12, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 626572, "mkdir_mus": 874, "aggregation_mus": 0, "meta_sort_merge_mus": 1527, "minmax_mus": 6013, "memcpy_mus": 163, "buffering_mus": 18583 },
+{ "rank": 13, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 735878, "mkdir_mus": 886, "aggregation_mus": 0, "meta_sort_merge_mus": 1514, "minmax_mus": 4810, "memcpy_mus": 186, "buffering_mus": 18412 },
+{ "rank": 14, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 700618, "mkdir_mus": 878, "aggregation_mus": 0, "meta_sort_merge_mus": 1536, "minmax_mus": 4783, "memcpy_mus": 199, "buffering_mus": 18678 },
+{ "rank": 15, "start": "Wed_Dec_09_23:15:12_2026", "threads": 1, "bytes": 665358, "mkdir_mus": 871, "aggregation_mus": 0, "meta_sort_merge_mus": 1490, "minmax_mus": 4671, "memcpy_mus": 187, "buffering_mus": 18480 }
+]

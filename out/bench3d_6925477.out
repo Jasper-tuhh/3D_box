@@ -1,0 +1,5 @@
+node: g195  kernel: 5.14.0-741.24.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=monbox SWEEP=h MESHES=20x10,40x20,60x30 P_VALUES=2 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=<case default> REG_VALUE=1e-10 REG_METHODS=huhu_lulu,huhu
+No result directories matching monbox3d_* or monbox_3d_* found for plotting.py

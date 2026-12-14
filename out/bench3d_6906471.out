@@ -1,0 +1,51 @@
+node: g205  kernel: 5.14.0-741.24.1.el9_9.x86_64  glibc: ldd (GNU libc) 2.34
+CASE=monbox SWEEP=h MESHES=20x10,40x20,60x30 P_VALUES=2 ZBC=free NZ=8 DEPTH=<2D width>
+MOD_SCALES=1 REG_FOLLOWS_MODULUS=0
+MATERIAL_MODEL=<case default> REG_VALUE=1e-10 REG_METHODS=huhu_lulu,huhu
+
+--- Hardware information ---
+Local Time      : 2026-12-09 23:15:32
+OS              : Linux 5.14.0-741.24.1.el9_9.x86_64
+Architecture    : x86_64
+Processor       : x86_64
+CPU cores       : 28
+Python          : 3.12.16
+-----------------------------
+
+monolith3d: reg_method=huhu_lulu, k=1.0e-10, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=2, 20x10x8 hexahedron, 1600 cells, 129600 dofs, huhu_lulu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.739e-01       | 100.00         | 14           | 0              | 0.00               | 35.295         
+   [20x10x8, 1600 cells, 129600 dofs, potential = 0.000000e+00]
+--- monolith p=2, 40x20x8 hexahedron, 6400 cells, 518400 dofs, huhu_lulu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.562e-01       | 100.00         | 14           | 0              | 0.00               | 1.217          
+   [40x20x8, 6400 cells, 518400 dofs, potential = 0.000000e+00]
+--- monolith p=2, 60x30x8 hexahedron, 14400 cells, 1166400 dofs, huhu_lulu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.528e-01       | 100.00         | 14           | 0              | 0.00               | 1.420          
+   [60x30x8, 14400 cells, 1166400 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./monolith3d_huhu_lulu
+monolith3d: reg_method=huhu, k=1.0e-10, degrees=[2], meshes=[(20, 10), (40, 20), (60, 30)]
+
+Polynomial degree p = 2
+----------------------------------------------------------------------------------------------------
+Mesh size (h)   | Trgt Dsp [%]   | Load steps   | Newton iters   | Avg. Newton/Step   | Solver time [s]
+----------------------------------------------------------------------------------------------------
+--- monolith p=2, 20x10x8 hexahedron, 1600 cells, 129600 dofs, huhu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.739e-01       | 100.00         | 14           | 0              | 0.00               | 30.291         
+   [20x10x8, 1600 cells, 129600 dofs, potential = 0.000000e+00]
+--- monolith p=2, 40x20x8 hexahedron, 6400 cells, 518400 dofs, huhu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.562e-01       | 100.00         | 14           | 0              | 0.00               | 0.712          
+   [40x20x8, 6400 cells, 518400 dofs, potential = 0.000000e+00]
+--- monolith p=2, 60x30x8 hexahedron, 14400 cells, 1166400 dofs, huhu k=1.0e-10, hartmann_neff, ZBC=free, depth=2, modulus x1 (mu=10, K=20, E=25.71) ---
+2.528e-01       | 100.00         | 14           | 0              | 0.00               | 1.354          
+   [60x30x8, 14400 cells, 1166400 dofs, potential = 0.000000e+00]
+----------------------------------------------------------------------------------------------------
+Deformed-domain plots skipped (serial only).
+Saved log plots in ./monolith3d_huhu
+No result directories matching monbox3d_* or monbox_3d_* found for plotting.py
